@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">➕ จองตั๋ว</h2>
+<div class="card p-4" style="max-width:500px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">ลูกค้า</label>
+      <select name="customer_id" class="form-select" required>
+        {% for c in customers %}
+        <option value="{{ c.customer_id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">รอบฉาย</label>
+      <select name="showtime_id" class="form-select" required>
+        {% for s in showtimes %}
+        <option value="{{ s.showtime_id }}">{{ s.title }} | {{ s.show_date }} {{ s.show_time }} | ฿{{ s.price }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">จำนวนที่นั่ง</label>
+      <input type="number" name="seats" class="form-control" value="1" min="1" max="10" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">ยืนยันการจอง</button>
+    <a href="/bookings" class="btn btn-outline-secondary w-100 mt-2">ยกเลิก</a>
+  </form>
+</div>
+{% endblock %}

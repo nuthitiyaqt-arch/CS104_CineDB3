@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>👥 ลูกค้า</h2>
+  <a href="/customers/add" class="btn btn-primary">+ เพิ่มลูกค้า</a>
+</div>
+<div class="card p-3">
+  <table class="table table-dark table-hover">
+    <thead>
+      <tr><th>#</th><th>ชื่อ</th><th>อีเมล</th><th>เบอร์โทร</th><th>ประเภท</th><th>จัดการ</th></tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td>{{ c.customer_id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.phone }}</td>
+        <td><span class="badge bg-{{ 'warning text-dark' if c.member_type=='VIP' else 'secondary' }}">{{ c.member_type }}</span></td>
+        <td>
+          <a href="/customers/edit/{{ c.customer_id }}" class="btn btn-sm btn-outline-light">✏️</a>
+          <a href="/customers/delete/{{ c.customer_id }}" class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('ลบลูกค้านี้?')">🗑️</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

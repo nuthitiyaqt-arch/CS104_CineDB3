@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>🎬 รายการหนัง</h2>
+  <a href="/movies/add" class="btn btn-primary">+ เพิ่มหนัง</a>
+</div>
+<div class="card p-3">
+  <table class="table table-dark table-hover">
+    <thead>
+      <tr><th>#</th><th>ชื่อหนัง</th><th>ประเภท</th><th>ระยะเวลา</th><th>เรต</th><th>ภาษา</th><th>จัดการ</th></tr>
+    </thead>
+    <tbody>
+      {% for m in movies %}
+      <tr>
+        <td>{{ m.movie_id }}</td>
+        <td>{{ m.title }}</td>
+        <td>{{ m.genre }}</td>
+        <td>{{ m.duration }} นาที</td>
+        <td><span class="badge bg-warning text-dark">{{ m.rating }}</span></td>
+        <td>{{ m.language }}</td>
+        <td>
+          <a href="/movies/edit/{{ m.movie_id }}" class="btn btn-sm btn-outline-light">✏️</a>
+          <a href="/movies/delete/{{ m.movie_id }}" class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('ลบหนังนี้?')">🗑️</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

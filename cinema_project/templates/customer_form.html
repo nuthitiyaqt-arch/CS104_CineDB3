@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">{{ '✏️ แก้ไขลูกค้า' if customer else '➕ เพิ่มลูกค้า' }}</h2>
+<div class="card p-4" style="max-width:500px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">ชื่อ-นามสกุล</label>
+      <input type="text" name="name" class="form-control" value="{{ customer.name if customer else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">อีเมล</label>
+      <input type="email" name="email" class="form-control" value="{{ customer.email if customer else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">เบอร์โทร</label>
+      <input type="text" name="phone" class="form-control" value="{{ customer.phone if customer else '' }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ประเภทสมาชิก</label>
+      <select name="member_type" class="form-select">
+        <option {{ 'selected' if customer and customer.member_type=='Regular' else '' }}>Regular</option>
+        <option {{ 'selected' if customer and customer.member_type=='VIP' else '' }}>VIP</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">บันทึก</button>
+    <a href="/customers" class="btn btn-outline-secondary w-100 mt-2">ยกเลิก</a>
+  </form>
+</div>
+{% endblock %}

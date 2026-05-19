@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>🎟️ การจองตั๋ว</h2>
+  <a href="/bookings/add" class="btn btn-primary">+ จองตั๋ว</a>
+</div>
+<div class="card p-3">
+  <table class="table table-dark table-hover">
+    <thead>
+      <tr><th>#</th><th>ลูกค้า</th><th>หนัง</th><th>วันฉาย</th><th>รอบ</th><th>ที่นั่ง</th><th>ราคารวม</th><th>สถานะ</th><th>จัดการ</th></tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.booking_id }}</td>
+        <td>{{ b.customer }}</td>
+        <td>{{ b.movie }}</td>
+        <td>{{ b.show_date }}</td>
+        <td>{{ b.show_time }}</td>
+        <td>{{ b.seats }}</td>
+        <td>฿{{ b.total_price }}</td>
+        <td><span class="badge bg-{{ 'success' if b.status=='Confirmed' else 'secondary' }}">{{ b.status }}</span></td>
+        <td>
+          {% if b.status == 'Confirmed' %}
+          <a href="/bookings/cancel/{{ b.booking_id }}" class="btn btn-sm btn-outline-warning"
+             onclick="return confirm('ยกเลิกการจอง?')">❌</a>
+          {% endif %}
+          <a href="/bookings/delete/{{ b.booking_id }}" class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('ลบการจองนี้?')">🗑️</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

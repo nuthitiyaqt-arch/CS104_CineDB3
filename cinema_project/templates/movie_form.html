@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">{{ '✏️ แก้ไขหนัง' if movie else '➕ เพิ่มหนัง' }}</h2>
+<div class="card p-4" style="max-width:500px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">ชื่อหนัง</label>
+      <input type="text" name="title" class="form-control" value="{{ movie.title if movie else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ประเภท</label>
+      <select name="genre" class="form-select">
+        {% for g in ['Action','Comedy','Drama','Horror','Sci-Fi','Animation','Romance'] %}
+        <option {{ 'selected' if movie and movie.genre==g else '' }}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ระยะเวลา (นาที)</label>
+      <input type="number" name="duration" class="form-control" value="{{ movie.duration if movie else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">เรต</label>
+      <select name="rating" class="form-select">
+        {% for r in ['G','PG','R'] %}
+        <option {{ 'selected' if movie and movie.rating==r else '' }}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ภาษา</label>
+      <select name="language" class="form-select">
+        {% for l in ['Thai','English'] %}
+        <option {{ 'selected' if movie and movie.language==l else '' }}>{{ l }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">บันทึก</button>
+    <a href="/movies" class="btn btn-outline-secondary w-100 mt-2">ยกเลิก</a>
+  </form>
+</div>
+{% endblock %}
